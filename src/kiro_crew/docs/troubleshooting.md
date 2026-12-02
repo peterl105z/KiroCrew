@@ -48,6 +48,21 @@ too.
 
 ## Common Issues
 
+### Codex replies in chat, but shell commands fail under WSL
+Run kirocrew doctor in the same Ubuntu environment as the Crew gateway. Check the codex-acp: row for the adapter the gateway uses. The gateway checks CODEX_ACP_BIN first, then project-local node_modules, then mise, then PATH.
+
+If the path starts with /mnt/c/, Crew may be using the Windows adapter. Install the adapter in Ubuntu with npm i -g @agentclientprotocol/codex-acp. Run kirocrew doctor again and confirm that the codex-acp: row shows a Linux path.
+
+If the row already shows a Linux path, check for this chat notice:
+
+Shell commands, git included, fail in this codex chat: this codex-acp does not offer the external-sandbox mode Kiro Crew's sandbox needs.
+
+Chat can still work while shell commands fail with bwrap: Failed to make / …: Operation not permitted. Keep Crew's sandbox enabled and use another backend for shell work until the adapter supports the host sandbox. 
+
+Follow 
+agentclientprotocol/codex-acp#732
+for that support.
+ 
 ### Claude models missing on Windows when using a proxy
 
 On Windows, Kiro Crew may show fewer models than Kiro IDE or
